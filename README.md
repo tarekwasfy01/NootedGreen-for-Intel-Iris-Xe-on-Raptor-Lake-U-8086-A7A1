@@ -17,6 +17,12 @@ The verified sequence was to boot with HDMI disconnected and plug in the monitor
 
 The HP profile selects the GPU topology and handles the 60 MiB of firmware-reserved graphics memory. The HDMI code reads the monitor EDID over GMBUS, limits the external modeset and PLL routing to the measured HP path, requests the display power domains for pipe B and checks for frame progress. In v31 the external display showed a desktop with rainbow bands and black areas in white windows. The v32 build applies the legacy gamma mode to the admitted external pipe. Higher-resolution modes need separate validation.
 
+## Internal display brightness
+
+The reference HP 250 G10 reports a substantially brighter internal panel with NootedGreen's XE-BLR PWM scaling enabled by `-ngreenxefix` and the HP-tested `ngreenblmax=17741` value. The filter preserves the panel's hardware PWM period and scales Apple's brightness duty to that period; `-ngreennoblr` disables the rescaling. This setting is specific to the tested panel and firmware, so other displays should measure their own PWM values instead of copying it blindly.
+
+Brightness keys are handled separately by the matching EFI's `BrightnessKeys.kext` and ACPI `PNLF` device. The owner confirmed F2/F3 and a much brighter panel on this HP. These key mappings are part of the EFI configuration, not standalone NootedGreen functionality.
+
 The driver implementation is in [NootedGreen](NootedGreen), with HDMI helpers in [HPHDMI](NootedGreen/HPHDMI). The HP modifications build on the [dssoftx X1 Carbon port at 5098a08](https://github.com/dssoftx/Hackintosh-X1Carbon-G11-IrisXe-Tahoe/tree/5098a08c68cd03f279670027e8742488011dd245). The original driver is [sgiammori/NootedGreen](https://github.com/sgiammori/NootedGreen). The HP-specific setup, sanitized OpenCore configuration, tested binary and macOS graphics-stack instructions are in the [HP 250 G10 EFI repository](https://github.com/tarekwasfy01/HP-250-G10-OpenCore-Tahoe/tree/f411faa79122c6656967c615599e835251081ffa).
 
 ## Install the macOS graphics components
